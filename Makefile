@@ -1,5 +1,7 @@
 CC ?= armv8m-tcc
 CFLAGS = -mno-pic-data-is-text-relative -fPIE -fpie $(ROOTFS_DEBUG_CFLAGS) -mcpu=cortex-m33 -fvisibility=hidden -I../../rootfs/usr/include -L../../rootfs/lib
+# build_rootfs.sh's optimisation level (-O2), as every other module takes it.
+CFLAGS += $(ROOTFS_OPT_CFLAGS)
 LDFLAGS = -fpie -fPIE -fvisibility=hidden $(ROOTFS_DEBUG_CFLAGS) -Wl,-Ttext=0x0 -Wl,-section-alignment=0x4 -lncurses
 SRCS = $(wildcard *.c)
 OBJS = $(patsubst %.c, build/%.o, $(SRCS))
